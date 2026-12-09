@@ -25,5 +25,15 @@ resource "azurerm_spring_cloud_dynatrace_application_performance_monitoring" "sp
   api_url                 = each.value.api_url
   environment_id          = each.value.environment_id
   globally_enabled        = each.value.globally_enabled
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
