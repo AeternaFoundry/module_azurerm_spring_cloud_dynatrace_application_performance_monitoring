@@ -67,6 +67,30 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.spring_cloud_dynatrace_application_performance_monitorings : (
+        (v.tenant_key_vault_id == null) == (v.tenant_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both tenant_key_vault_id and tenant_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.spring_cloud_dynatrace_application_performance_monitorings : (
+        (v.tenant_token_key_vault_id == null) == (v.tenant_token_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both tenant_token_key_vault_id and tenant_token_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.spring_cloud_dynatrace_application_performance_monitorings : (
+        (v.api_token_key_vault_id == null) == (v.api_token_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both api_token_key_vault_id and api_token_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.spring_cloud_dynatrace_application_performance_monitorings : (
         length(v.name) > 0
       )
     ])
